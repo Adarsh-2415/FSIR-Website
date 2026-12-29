@@ -4,8 +4,8 @@ import { ArrowLeft, Compass, Layers, Phone } from 'lucide-react';
 
 const NotFoundPage = () => {
     return (
-        <main className="bg-gradient-to-b from-slate-50 via-white to-gray-50 min-h-screen pt-32 pb-24 flex items-center justify-center px-6 text-gray-900">
-            <div className="max-w-2xl w-full text-center bg-white rounded-3xl border border-gray-100 p-10 md:p-14 shadow-xl">
+        <main className="bg-gradient-to-b from-slate-50 via-white to-gray-50 min-h-screen pt-24 sm:pt-32 pb-24 px-4 sm:px-6 flex items-center justify-center text-gray-900">
+            <div className="max-w-2xl w-full text-center bg-white rounded-3xl border border-gray-100 p-7 sm:p-10 md:p-14 shadow-xl">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-6">
                     <Compass size={14} />
                     404 Error

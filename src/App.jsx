@@ -55,7 +55,7 @@ const App = () => {
     <ThemeProvider>
       <BrowserRouter>
         {/* Global Layout Wrapper */}
-        <div className="bg-deep-950 min-h-screen font-sans selection:bg-primary-600 selection:text-white flex flex-col transition-colors duration-300">
+        <div className="bg-deep-950 min-h-screen w-full overflow-x-clip font-sans selection:bg-primary-600 selection:text-white flex flex-col transition-colors duration-300">
           <SEO />
           <ScrollToTop />
 

@@ -50,12 +50,12 @@ const Header = () => {
                     {/* Logo */}
                     <Link
                         to="/"
-                        className="logo-container inline-flex items-center p-1 rounded-full cursor-pointer shrink-0"
+                        className="logo-container inline-flex items-center p-1 rounded-full cursor-pointer shrink-0 max-w-[75vw] sm:max-w-none"
                     >
                         <img
                             src="/New%20Logo.png"
                             alt="FutureSoft India - Building Intelligent Digital Solutions for You"
-                            className="h-8 lg:h-10 w-auto object-contain"
+                            className="h-7 sm:h-8 lg:h-10 w-auto object-contain"
                         />
                     </Link>
 

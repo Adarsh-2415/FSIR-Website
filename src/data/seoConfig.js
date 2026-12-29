@@ -16,11 +16,11 @@ const makeBreadcrumb = (items) => ({
 
 export const routeSeoMap = {
     '/': {
-        title: 'FutureSoft India | Custom Software, ERP, Web & AI Solutions',
+        title: 'FutureSoft India (FSIR) | Software, ERP & AI Solutions in Roorkee',
         description:
-            'FutureSoft India is an ISO 27001 & CMMI Level 5 certified software company in Roorkee, India. Custom software, ERP, web/mobile apps & AI marketing since 2006.',
+            'FutureSoft India (FSIR) is an ISO 27001 & CMMI Level 5 certified software company in Roorkee, India. Custom software, ERP, web/mobile apps & AI marketing since 2006.',
         keywords:
-            'FutureSoft India, FSIR, software development company Roorkee, software company Uttarakhand, custom software development India, ERP software, web application development, mobile app development, AI marketing, ISO 27001 certified IT company',
+            'FutureSoft India, FSIR, FSIR Roorkee, FutureSoft India Roorkee, software development company Roorkee, software company Uttarakhand, custom software development India, ERP software, web application development, mobile app development, AI marketing, ISO 27001 certified IT company',
         canonical: `${SITE_URL}/`,
         ogType: 'website',
         robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
@@ -31,11 +31,11 @@ export const routeSeoMap = {
                     '@type': 'WebPage',
                     '@id': `${SITE_URL}/#webpage`,
                     url: `${SITE_URL}/`,
-                    name: 'FutureSoft India | Custom Software, ERP, Web & AI Solutions',
+                    name: 'FutureSoft India (FSIR) | Software, ERP & AI Solutions in Roorkee',
                     isPartOf: WEBSITE_REF,
                     about: ORGANIZATION_REF,
                     description:
-                        'Custom software, enterprise web portals, ERP systems, mobile apps, and AI marketing solutions delivered since 2006.',
+                        'Custom software, enterprise web portals, ERP systems, mobile apps, and AI marketing solutions by FutureSoft India (FSIR) in Roorkee since 2006.',
                 },
                 makeBreadcrumb([{ name: 'Home', url: `${SITE_URL}/` }]),
                 {
@@ -43,26 +43,34 @@ export const routeSeoMap = {
                     mainEntity: [
                         {
                             '@type': 'Question',
-                            name: 'What services does FutureSoft India offer?',
+                            name: 'What does FSIR stand for?',
                             acceptedAnswer: {
                                 '@type': 'Answer',
-                                text: 'FutureSoft India offers Website Development, Mobile App Development, Custom Software, ERP Solutions, Digital & AI Marketing, GST Billing Software, Healthcare/Pathology Systems, School & College ERP, and ISO/NABL/NABH consulting.',
+                                text: 'FSIR stands for FutureSoft India, Roorkee — an ISO 27001 and CMMI Level 5 certified software development, ERP, web application, and AI marketing company operating from Roorkee, Uttarakhand since 2006.',
                             },
                         },
                         {
                             '@type': 'Question',
-                            name: 'Is FutureSoft India certified?',
+                            name: 'What services does FutureSoft India (FSIR) offer?',
                             acceptedAnswer: {
                                 '@type': 'Answer',
-                                text: 'Yes. FutureSoft India is ISO 9001, ISO 27001, ISO 10002, and CMMI Level 3 & CMMI Dev/5 certified, and is MSME and GeM registered.',
+                                text: 'FutureSoft India (FSIR) offers Website Development, Mobile App Development, Custom Software, ERP Solutions, Digital & AI Marketing, GST Billing Software, Healthcare/Pathology Systems, School & College ERP, and ISO/NABL/NABH consulting.',
                             },
                         },
                         {
                             '@type': 'Question',
-                            name: 'How can I contact FutureSoft India?',
+                            name: 'Is FutureSoft India (FSIR) certified?',
                             acceptedAnswer: {
                                 '@type': 'Answer',
-                                text: 'You can email mails@futuresoftindia.in or call +91 90450 07799 or +91 70173 41422. FutureSoft India is headquartered in Roorkee, Haridwar, Uttarakhand.',
+                                text: 'Yes. FutureSoft India (FSIR) is ISO 9001, ISO 27001, ISO 10002, and CMMI Level 3 & CMMI Dev/5 certified, and is MSME and GeM registered.',
+                            },
+                        },
+                        {
+                            '@type': 'Question',
+                            name: 'How can I contact FutureSoft India (FSIR) in Roorkee?',
+                            acceptedAnswer: {
+                                '@type': 'Answer',
+                                text: 'You can email mails@futuresoftindia.in or call +91 90450 07799 or +91 70173 41422. FutureSoft India (FSIR) is headquartered in Roorkee, Haridwar, Uttarakhand.',
                             },
                         },
                     ],
@@ -71,11 +79,11 @@ export const routeSeoMap = {
         },
     },
     '/about': {
-        title: 'About FutureSoft India | 20+ Years of Software Excellence Since 2006',
+        title: 'About FutureSoft India (FSIR) | Software Company in Roorkee Since 2006',
         description:
-            'Founded in 2006 by Mr. Deepak Mathur in Roorkee, FutureSoft India delivers ISO 9001, ISO 27001 & CMMI Level 5 certified software consulting worldwide.',
+            'Founded in 2006 by Mr. Deepak Mathur in Roorkee, FutureSoft India (FSIR) delivers ISO 9001, ISO 27001 & CMMI Level 5 certified software consulting worldwide.',
         keywords:
-            'About FutureSoft India, Deepak Mathur FutureSoft, Roorkee IT company, ISO 27001 software firm India, CMMI Level 5 software company',
+            'About FutureSoft India, FSIR Roorkee, Deepak Mathur FutureSoft, Roorkee IT company, ISO 27001 software firm India, CMMI Level 5 software company',
         canonical: `${SITE_URL}/about`,
         ogType: 'website',
         robots: 'index, follow',
@@ -98,11 +106,11 @@ export const routeSeoMap = {
         },
     },
     '/services': {
-        title: 'IT Services | Custom Software, ERP, Web Apps & AI Marketing - FutureSoft India',
+        title: 'IT Services | Software, ERP & AI Marketing - FutureSoft India (FSIR)',
         description:
-            'Explore 18 IT services from FutureSoft India: Website & Mobile App Development, ERP, GST Billing, Transport, Pathology, School ERP, Digital & AI Marketing, and ISO/NABL consulting.',
+            'Explore 18 IT services from FutureSoft India (FSIR) in Roorkee: Website & Mobile App Development, ERP, GST Billing, Transport, Pathology, School ERP, AI Marketing & ISO consulting.',
         keywords:
-            'custom software development, web application development, ERP solution, AI marketing, digital marketing, GST billing software, school college ERP, pathology software, ISO certification consulting, app development',
+            'FSIR Roorkee services, custom software development, web application development, ERP solution, AI marketing, digital marketing, GST billing software, school college ERP, pathology software, ISO certification consulting, app development',
         canonical: `${SITE_URL}/services`,
         ogType: 'website',
         robots: 'index, follow',
@@ -156,11 +164,11 @@ export const routeSeoMap = {
         },
     },
     '/works': {
-        title: 'Portfolio & Projects | IIT Roorkee, Enterprise & Healthcare - FutureSoft India',
+        title: 'Portfolio & Projects | IIT Roorkee & Enterprise - FutureSoft India (FSIR)',
         description:
-            'Explore live software deployments by FutureSoft India including IIT Roorkee portals (Tender, RAP, FMS, BMS, Transport), hospital software, ERP, and POS systems.',
+            'Explore live software deployments by FutureSoft India (FSIR) in Roorkee including IIT Roorkee portals (Tender, RAP, FMS, BMS, Transport), hospital software, ERP, and POS systems.',
         keywords:
-            'FutureSoft India portfolio, IIT Roorkee software projects, Tender Management System, Hospital Management System, ERP projects, POS software India',
+            'FutureSoft India portfolio, FSIR Roorkee projects, IIT Roorkee software projects, Tender Management System, Hospital Management System, ERP projects, POS software India',
         canonical: `${SITE_URL}/works`,
         ogType: 'website',
         robots: 'index, follow',
@@ -183,11 +191,11 @@ export const routeSeoMap = {
         },
     },
     '/contact': {
-        title: 'Contact FutureSoft India | Free Software Quote & Roorkee Office',
+        title: 'Contact FutureSoft India (FSIR) | Free Software Quote & Roorkee Office',
         description:
-            'Contact FutureSoft India in Roorkee, Haridwar, Uttarakhand. Call +91 90450 07799 or +91 70173 41422, email mails@futuresoftindia.in, or request a free project quote.',
+            'Contact FutureSoft India (FSIR) in Roorkee, Haridwar, Uttarakhand. Call +91 90450 07799 or +91 70173 41422, email mails@futuresoftindia.in, or request a free project quote.',
         keywords:
-            'contact FutureSoft India, software quote Roorkee, IT consulting Uttarakhand, mails@futuresoftindia.in, +91 90450 07799, +91 70173 41422',
+            'contact FutureSoft India, FSIR Roorkee contact, software quote Roorkee, IT consulting Uttarakhand, mails@futuresoftindia.in, +91 90450 07799, +91 70173 41422',
         canonical: `${SITE_URL}/contact`,
         ogType: 'website',
         robots: 'index, follow',

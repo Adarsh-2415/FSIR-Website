@@ -80,7 +80,7 @@ const Chatbot = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                className={`fixed right-6 z-50 p-4 bg-gradient-to-r from-primary-600 to-accent-cyan text-white rounded-full shadow-2xl hover:shadow-primary-600/30 transition-all bottom-6`}
+                className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 p-3.5 sm:p-4 bg-gradient-to-r from-primary-600 to-accent-cyan text-white rounded-full shadow-2xl hover:shadow-primary-600/30 transition-all"
             >
                 {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
             </MotionButton>
@@ -92,7 +92,7 @@ const Chatbot = () => {
                         initial={{ opacity: 0, y: 50, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 50, scale: 0.9 }}
-                        className="fixed bottom-24 right-6 z-50 w-[90%] md:w-[380px] h-[450px] max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden font-sans"
+                        className="fixed bottom-20 left-3 right-3 sm:left-auto sm:bottom-24 sm:right-6 z-50 sm:w-[380px] h-[420px] sm:h-[450px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden font-sans"
                     >
                         {/* Header */}
                         <div className="p-4 bg-gradient-to-r from-gray-900 to-gray-800 text-white flex items-center justify-between shadow-md">
@@ -130,7 +130,7 @@ const Chatbot = () => {
                                         {msg.type === 'user' ? <User size={16} /> : <Bot size={16} />}
                                     </div>
                                     <div
-                                        className={`max-w-[80%] p-3 rounded-2xl text-sm leading-relaxed shadow-sm ${msg.type === 'user'
+                                        className={`max-w-[82%] p-3 rounded-2xl text-sm leading-relaxed shadow-sm break-words ${msg.type === 'user'
                                             ? 'bg-primary-600 text-white rounded-tr-none'
                                             : 'bg-white text-gray-700 rounded-tl-none border border-gray-100'
                                             }`}
@@ -147,7 +147,7 @@ const Chatbot = () => {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, height: 0 }}
-                                        className="flex flex-wrap gap-2 mt-4 ml-10"
+                                        className="flex flex-wrap gap-2 mt-4 ml-2 sm:ml-10"
                                     >
                                         {faqList.map((item, index) => (
                                             <button
@@ -179,7 +179,7 @@ const Chatbot = () => {
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 placeholder="Type your question..."
-                                className="flex-1 p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-100 text-sm text-gray-700 placeholder-gray-400 transition-all"
+                                className="flex-1 min-w-0 p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-100 text-sm text-gray-700 placeholder-gray-400 transition-all"
                             />
                             <button
                                 type="submit"

@@ -177,24 +177,24 @@ const ServicesPage = () => {
     ];
 
     return (
-        <main className="bg-white min-h-screen pt-32 pb-20 transition-colors duration-500">
+        <main className="bg-white min-h-screen pt-24 sm:pt-32 pb-16 sm:pb-20 transition-colors duration-500 overflow-x-clip">
             {/* Minimal Header */}
-            <section className="container mx-auto px-6 mb-16 text-center">
+            <section className="container mx-auto px-4 sm:px-6 mb-10 sm:mb-16 text-center">
                 <MotionH1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+                    className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3 sm:mb-4"
                 >
                     Expert <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-cyan">IT Services</span>
                 </MotionH1>
-                <p className="text-gray-600 max-w-2xl mx-auto font-medium text-lg">
+                <p className="text-gray-600 max-w-2xl mx-auto font-medium text-base sm:text-lg">
                     Tailored digital solutions to elevate your business operations.
                 </p>
             </section>
 
             {/* Compact Grid */}
-            <section className="container mx-auto px-6">
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto mt-8">
+            <section className="container mx-auto px-4 sm:px-6">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-7xl mx-auto mt-6 sm:mt-8">
                     {services.map((service, index) => (
                         <ServiceCard key={index} {...service} delay={index * 0.1} />
                     ))}
@@ -202,8 +202,8 @@ const ServicesPage = () => {
             </section>
 
             {/* Bottom CTA */}
-            <section className="container mx-auto px-6 mt-20">
-                <div className="bg-deep-900 border border-gray-800 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden transition-colors shadow-2xl">
+            <section className="container mx-auto px-4 sm:px-6 mt-14 sm:mt-20">
+                <div className="bg-deep-900 border border-gray-800 rounded-2xl sm:rounded-3xl p-7 sm:p-8 md:p-12 text-center relative overflow-hidden transition-colors shadow-2xl">
                     <div className="relative z-10 text-center">
                         <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Have a custom requirement?</h2>
                         <p className="text-gray-400 mb-8 max-w-xl mx-auto">

@@ -26,7 +26,7 @@ export const MobileNav = ({ navLinks, isScrolled }) => {
     };
 
     return (
-        <div className="md:hidden flex items-center pointer-events-auto">
+        <div className="md:hidden flex items-center shrink-0 pointer-events-auto">
             <button
                 type="button"
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -45,8 +45,8 @@ export const MobileNav = ({ navLinks, isScrolled }) => {
                         exit={{ opacity: 0, y: -8, scale: 0.98 }}
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                         className={`fixed left-3 right-3 ${
-                            isScrolled ? 'top-20' : 'top-[76px]'
-                        } z-50 rounded-2xl bg-deep-950/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-4 overflow-hidden`}
+                            isScrolled ? 'top-[70px]' : 'top-[68px]'
+                        } z-50 rounded-2xl bg-deep-950/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto`}
                     >
                         <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
                             {navLinks.map((link) => (

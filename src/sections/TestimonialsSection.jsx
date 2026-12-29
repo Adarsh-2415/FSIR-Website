@@ -73,13 +73,13 @@ const TestimonialsSection = () => {
     };
 
     return (
-        <section className="pt-24 pb-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-white">
+        <section className="pt-16 pb-20 md:pt-24 md:pb-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-white">
             {/* Background Decorations for Glassmorphism */}
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-400/20 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-cyan-400/20 rounded-full blur-[120px] pointer-events-none translate-y-1/2 -translate-x-1/2" />
 
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="grid lg:grid-cols-5 gap-12 lg:gap-20 items-center">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                <div className="grid lg:grid-cols-5 gap-10 lg:gap-20 items-center">
 
                     {/* Left Column: Heading & Controls */}
                     <MotionDiv
@@ -88,14 +88,14 @@ const TestimonialsSection = () => {
                         viewport={{ once: true }}
                         className="lg:col-span-2 text-left"
                     >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-bold mb-6">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-bold mb-4 sm:mb-6">
                             <span className="relative flex h-2 w-2">
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                             </span>
                             TESTIMONIALS
                         </div>
-                        <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 sm:mb-6 leading-tight">
                             Real Clients<br />
                             <MotionSpan
                                 animate={{
@@ -111,7 +111,7 @@ const TestimonialsSection = () => {
                                 Real Clean Results
                             </MotionSpan>
                         </h2>
-                        <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                        <p className="text-gray-600 text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed">
                             See how our innovative solutions have transformed businesses across the globe. We take pride in our clients' success stories.
                         </p>
 
@@ -120,7 +120,7 @@ const TestimonialsSection = () => {
                                 type="button"
                                 aria-label="Previous testimonial"
                                 onClick={prevTestimonial}
-                                className="p-4 rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                                className="p-3.5 sm:p-4 rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
                             >
                                 <ChevronLeft size={24} className="group-hover:-translate-x-0.5 transition-transform" />
                             </button>
@@ -128,7 +128,7 @@ const TestimonialsSection = () => {
                                 type="button"
                                 aria-label="Next testimonial"
                                 onClick={nextTestimonial}
-                                className="p-4 rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                                className="p-3.5 sm:p-4 rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
                             >
                                 <ChevronRight size={24} className="group-hover:translate-x-0.5 transition-transform" />
                             </button>
@@ -136,7 +136,7 @@ const TestimonialsSection = () => {
                     </MotionDiv>
 
                     {/* Right Column: Glassmorphism Slider */}
-                    <div className="lg:col-span-3 relative h-[600px] flex items-center">
+                    <div className="lg:col-span-3 relative min-h-[300px] lg:min-h-[420px] flex items-center">
                         <AnimatePresence initial={false} custom={direction} mode='wait'>
                             <MotionDiv
                                 key={currentIndex}
@@ -149,25 +149,25 @@ const TestimonialsSection = () => {
                                     x: { type: "spring", stiffness: 300, damping: 30 },
                                     opacity: { duration: 0.2 }
                                 }}
-                                className="absolute w-full"
+                                className="relative w-full"
                             >
                                 {/* Glassmorphism Card */}
-                                <div className="relative p-8 md:p-10 rounded-[2rem] bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] overflow-hidden text-left">
+                                <div className="relative p-6 sm:p-8 md:p-10 rounded-3xl sm:rounded-[2rem] bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] overflow-hidden text-left">
                                     {/* Decorative Quote Mark */}
-                                    <div className="absolute top-6 right-8 text-blue-100/50 pointer-events-none">
-                                        <Quote size={120} fill="currentColor" />
+                                    <div className="absolute top-4 right-5 sm:top-6 sm:right-8 text-blue-100/50 pointer-events-none">
+                                        <Quote className="w-16 h-16 sm:w-28 sm:h-28" fill="currentColor" />
                                     </div>
 
                                     <div className="relative z-10">
 
                                         {/* Client Info (Top) */}
-                                        <div className="flex items-center gap-4 border-b border-gray-100/50 pb-6 mb-6">
-                                            <div className="w-14 h-14 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xl shadow-lg ring-4 ring-white/50">
+                                        <div className="flex items-center gap-3.5 sm:gap-4 border-b border-gray-100/50 pb-5 sm:pb-6 mb-5 sm:mb-6">
+                                            <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-lg ring-4 ring-white/50">
                                                 {testimonials[currentIndex].client.charAt(0)}
                                             </div>
-                                            <div>
-                                                <h4 className="font-bold text-gray-900 text-lg md:text-xl">{testimonials[currentIndex].client}</h4>
-                                                <p className="text-blue-600 text-sm font-medium">{testimonials[currentIndex].service}</p>
+                                            <div className="min-w-0">
+                                                <h4 className="font-bold text-gray-900 text-base sm:text-lg md:text-xl break-words">{testimonials[currentIndex].client}</h4>
+                                                <p className="text-blue-600 text-xs sm:text-sm font-medium">{testimonials[currentIndex].service}</p>
                                                 <div className="flex gap-1 text-yellow-400 mt-1">
                                                     {[...Array(5)].map((_, i) => (
                                                         <Star key={i} size={14} fill="currentColor" />
@@ -177,7 +177,7 @@ const TestimonialsSection = () => {
                                         </div>
 
                                         {/* Message (Bottom) */}
-                                        <p className="text-gray-700 text-lg leading-relaxed italic font-medium">
+                                        <p className="text-gray-700 text-base sm:text-lg leading-relaxed italic font-medium">
                                             "{testimonials[currentIndex].content}"
                                         </p>
 

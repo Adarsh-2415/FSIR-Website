@@ -58,28 +58,28 @@ const services = [
 
 const ServicesSection = () => {
     return (
-        <section className="py-20 relative overflow-hidden bg-white">
+        <section className="py-16 md:py-20 relative overflow-hidden bg-white">
             {/* Background Gradients */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-30">
                 <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary-600/20 rounded-full blur-[100px]" />
                 <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-accent-cyan/20 rounded-full blur-[100px]" />
             </div>
 
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-extrabold mb-6 text-gray-900 tracking-tight">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                <div className="text-center mb-10 md:mb-16">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 sm:mb-6 text-gray-900 tracking-tight">
                         Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-cyan">Services</span>
                     </h2>
-                    <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+                    <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
                         Comprehensive technology solutions engineered to drive your business forward in the digital age.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                     {services.map((service, index) => (
                         <MotionDiv
                             key={index}
-                            className="group relative p-8 bg-white border border-gray-100 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gray-900"
+                            className="group relative p-6 sm:p-8 bg-white border border-gray-100 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gray-900"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -109,7 +109,7 @@ const ServicesSection = () => {
                     ))}
                 </div>
 
-                <div className="text-center mt-16">
+                <div className="text-center mt-12 md:mt-16">
                     <MotionDiv
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -117,7 +117,7 @@ const ServicesSection = () => {
                     >
                         <Link
                             to="/services"
-                            className="group inline-flex items-center gap-2 px-10 py-4 rounded-full bg-primary-600 text-white font-bold text-lg shadow-xl shadow-primary-600/20 hover:shadow-primary-600/30 transition-all hover:bg-primary-700"
+                            className="group inline-flex items-center gap-2 px-7 sm:px-10 py-3.5 sm:py-4 rounded-full bg-primary-600 text-white font-bold text-base sm:text-lg shadow-xl shadow-primary-600/20 hover:shadow-primary-600/30 transition-all hover:bg-primary-700"
                         >
                             Explore More Services
                             <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />

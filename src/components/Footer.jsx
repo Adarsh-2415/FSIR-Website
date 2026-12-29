@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, Phone, MapPin, ArrowRight, ShieldCheck } from 'lucide-react';
 import { NavLink, Link } from 'react-router-dom';
+import { socialLinks } from '../data/socialLinks';
 
 const quickLinks = [
     { name: 'Home', path: '/' },
@@ -37,14 +38,14 @@ const certificationBadges = [
 
 const Footer = () => {
     return (
-        <footer className="bg-deep-950 pt-20 pb-10 relative overflow-hidden border-t border-white/10 transition-colors duration-500">
+        <footer className="bg-deep-950 pt-14 sm:pt-20 pb-24 sm:pb-10 relative overflow-hidden border-t border-white/10 transition-colors duration-500">
             {/* Ambient Background Glows */}
             <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-600/10 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
             <div className="absolute bottom-0 right-1/5 w-80 h-80 bg-accent-cyan/10 rounded-full blur-3xl translate-y-1/2 pointer-events-none" />
 
-            <div className="container mx-auto px-6 relative z-10">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 {/* Main Multi-Column Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-14">
                     {/* Brand & Certifications Column */}
                     <div className="lg:col-span-3">
                         <Link to="/" className="inline-flex items-center mb-5">
@@ -55,7 +56,7 @@ const Footer = () => {
                             />
                         </Link>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                            Empowering enterprises, institutions, and healthcare providers with premier software and technology services since 2006.
+                            FutureSoft India (FSIR) empowers enterprises, institutions, and healthcare providers with premier software and technology services from Roorkee since 2006.
                         </p>
 
                         <div>
@@ -72,6 +73,30 @@ const Footer = () => {
                                         {badge}
                                     </span>
                                 ))}
+                            </div>
+                        </div>
+
+                        <div className="mt-6">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-gray-300 mb-3">
+                                Follow Us
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                {socialLinks.map((social) => {
+                                    const SocialIcon = social.Icon;
+                                    return (
+                                        <a
+                                            key={social.name}
+                                            href={social.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={social.ariaLabel}
+                                            title={social.name}
+                                            className={`w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 transition-all duration-300 hover:-translate-y-0.5 ${social.darkHoverClass}`}
+                                        >
+                                            <SocialIcon size={18} />
+                                        </a>
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
@@ -181,8 +206,8 @@ const Footer = () => {
                 </div>
 
                 {/* Bottom Legal Bar */}
-                <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-                    <p>&copy; {new Date().getFullYear()} FutureSoft India. All rights reserved.</p>
+                <div className="border-t border-white/10 pt-6 sm:pt-8 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-sm text-gray-400 text-center sm:text-left">
+                    <p>&copy; {new Date().getFullYear()} FutureSoft India (FSIR). All rights reserved.</p>
                     <div className="flex items-center gap-6">
                         <Link to="/privacy-policy" className="hover:text-accent-cyan transition-colors">
                             Privacy Policy

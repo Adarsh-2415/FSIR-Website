@@ -206,7 +206,7 @@ const ProjectCard = ({ title, category, description, client, image }) => (
         transition={{ duration: 0.3 }}
         className="group relative bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
     >
-        <div className="h-48 overflow-hidden relative">
+        <div className="h-44 sm:h-48 overflow-hidden relative">
             <img
                 src={image || getProjectImage(category)}
                 alt={title}
@@ -217,22 +217,22 @@ const ProjectCard = ({ title, category, description, client, image }) => (
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
 
             {/* Category Tag Overlay */}
-            <div className="absolute top-4 left-4">
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
                 <span className="bg-white/95 backdrop-blur text-blue-700 text-xs font-bold px-3 py-1 rounded-full shadow-sm border border-white/20">
                     {category}
                 </span>
             </div>
         </div>
 
-        <div className="p-6 flex flex-col flex-grow">
+        <div className="p-5 sm:p-6 flex flex-col flex-grow">
             <div className="mb-3">
                 <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{client}</span>
-                <h3 className="text-xl font-bold text-gray-900 leading-tight group-hover:text-primary-600 transition-colors mt-1">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 leading-tight group-hover:text-primary-600 transition-colors mt-1">
                     {title}
                 </h3>
             </div>
 
-            <p className="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">
+            <p className="text-gray-600 text-sm leading-relaxed mb-4 sm:mb-6 flex-grow">
                 {description}
             </p>
         </div>
@@ -240,18 +240,18 @@ const ProjectCard = ({ title, category, description, client, image }) => (
 );
 
 const FilterBar = ({ activeCategory, setActiveCategory }) => (
-    <div className="flex justify-center mb-12">
+    <div className="flex justify-center mb-8 sm:mb-12">
         <MotionDiv
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex flex-wrap justify-center gap-2 bg-gray-900 p-2 rounded-[2rem] shadow-[0_20px_40px_-5px_rgba(0,0,0,0.2),0_8px_10px_-6px_rgba(0,0,0,0.1)] border border-gray-800"
+            className="flex flex-wrap justify-center gap-1.5 sm:gap-2 bg-gray-900 p-1.5 sm:p-2 rounded-2xl sm:rounded-[2rem] shadow-[0_20px_40px_-5px_rgba(0,0,0,0.2),0_8px_10px_-6px_rgba(0,0,0,0.1)] border border-gray-800 max-w-full"
         >
             {categories.map((cat) => (
                 <button
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
-                    className={`relative px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 z-10 ${activeCategory === cat
+                    className={`relative px-3.5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 z-10 ${activeCategory === cat
                         ? 'text-white font-semibold'
                         : 'text-gray-400 hover:text-white hover:bg-gray-800 hover:-translate-y-px'
                         }`}
@@ -283,14 +283,14 @@ const WorksPage = () => {
         : allProjects.filter(project => project.category === activeCategory);
 
     return (
-        <main className="bg-gradient-to-b from-white via-white to-slate-50 min-h-screen pt-32 pb-32">
+        <main className="bg-gradient-to-b from-white via-white to-slate-50 min-h-screen pt-24 sm:pt-32 pb-20 sm:pb-32 overflow-x-clip">
             {/* Header */}
-            <section className="container mx-auto px-6 mb-12 text-center">
-                <div className="inline-flex items-center justify-center p-1.5 mb-6 rounded-full bg-white border border-gray-200 shadow-sm">
+            <section className="container mx-auto px-4 sm:px-6 mb-8 sm:mb-12 text-center">
+                <div className="inline-flex items-center justify-center p-1.5 mb-5 sm:mb-6 rounded-full bg-white border border-gray-200 shadow-sm">
                     <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100 flex items-center gap-1.5">
                         <Zap size={12} className="fill-blue-700" /> PORTFOLIO
                     </span>
-                    <span className="pl-3 pr-4 text-sm font-medium text-gray-900">
+                    <span className="pl-3 pr-4 text-xs sm:text-sm font-medium text-gray-900">
                         Recent Deployments
                     </span>
                 </div>
@@ -299,7 +299,7 @@ const WorksPage = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight"
+                    className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 tracking-tight"
                 >
                     Exceptional <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Works</span>
                 </MotionH1>
@@ -307,23 +307,23 @@ const WorksPage = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
-                    className="text-gray-900 max-w-2xl mx-auto font-medium text-lg leading-relaxed"
+                    className="text-gray-900 max-w-2xl mx-auto font-medium text-base sm:text-lg leading-relaxed"
                 >
                     A showcase of our most impactful digital solutions delivering real results.
                 </MotionP>
             </section>
 
             {/* Filter */}
-            <section className="container mx-auto px-4 sticky top-24 z-30 bg-gray-50/95 backdrop-blur-sm py-2 -mx-4 md:mx-auto md:static md:bg-transparent md:backdrop-blur-none md:py-0">
+            <section className="container mx-auto px-4 sm:px-6">
                 <FilterBar activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
             </section>
 
             {/* Projects Grid */}
-            <section className="container mx-auto px-6 mb-24">
+            <section className="container mx-auto px-4 sm:px-6 mb-16 sm:mb-24">
                 <LayoutGroup>
                     <MotionDiv
                         layout
-                        className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto"
+                        className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 max-w-7xl mx-auto"
                     >
                         <AnimatePresence mode='popLayout'>
                             {filteredProjects.map((project) => (
@@ -341,14 +341,14 @@ const WorksPage = () => {
             </section>
 
             {/* Footer CTA */}
-            <section className="container mx-auto px-6">
-                <div className="bg-gray-900 rounded-3xl p-12 text-center relative overflow-hidden">
+            <section className="container mx-auto px-4 sm:px-6">
+                <div className="bg-gray-900 rounded-2xl sm:rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-64 h-64 bg-primary-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
                     <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
                     <div className="relative z-10">
-                        <h2 className="text-3xl font-bold text-white mb-6">Start Your Next Project</h2>
-                        <p className="text-gray-400 mb-8 max-w-lg mx-auto">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6">Start Your Next Project</h2>
+                        <p className="text-gray-400 mb-6 sm:mb-8 max-w-lg mx-auto text-sm sm:text-base">
                             Transform your idea into a working reality with our expert team.
                         </p>
                         <Link

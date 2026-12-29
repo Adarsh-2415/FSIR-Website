@@ -255,8 +255,8 @@ const TechGlobe = () => {
     }, []);
 
     return (
-        <div className="w-full h-full flex items-center justify-center relative">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary-600/5 blur-[120px] rounded-full pointer-events-none animate-pulse" />
+        <div className="w-full h-full flex items-center justify-center relative overflow-hidden">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[400px] sm:h-[400px] md:w-[500px] md:h-[500px] bg-primary-600/5 blur-[120px] rounded-full pointer-events-none animate-pulse" />
 
             <canvas
                 ref={canvasRef}

@@ -17,9 +17,9 @@ const certifications = [
 
 const AboutSection = () => {
     return (
-        <section className="py-24 relative overflow-hidden bg-white">
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <section className="py-16 md:py-24 relative overflow-hidden bg-white">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
                     <MotionDiv
                         initial={{ opacity: 0, x: -50 }}
@@ -27,15 +27,15 @@ const AboutSection = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h2 className="text-4xl font-bold mb-6 text-gray-900">Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-cyan">excellence</span> since 2006</h2>
-                        <p className="text-gray-600 text-lg mb-6 leading-relaxed">
-                            FutureSoft India is a premier global software consulting and technology services company. We partner with the world's leading organizations to deliver scalable, secure, and intelligent digital solutions.
+                        <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-gray-900">Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-cyan">excellence</span> since 2006</h2>
+                        <p className="text-gray-600 text-base sm:text-lg mb-6 leading-relaxed">
+                            FutureSoft India (FSIR) is a premier software consulting and technology services company based in Roorkee, Uttarakhand. We partner with leading organizations to deliver scalable, secure, and intelligent digital solutions.
                         </p>
-                        <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                        <p className="text-gray-600 text-base sm:text-lg mb-8 leading-relaxed">
                             With over 20 years of experience, we have established ourselves as a trusted partner for government, enterprise, and startups alike, driven by our commitment to quality and innovation.
                         </p>
 
-                        <div className="grid grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                             <div className="flex items-center gap-3">
                                 <CheckCircle className="text-primary-600" />
                                 <span className="text-gray-800 font-medium">Global Delivery Model</span>
