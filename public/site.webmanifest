@@ -1,0 +1,16 @@
+{
+  "name": "FutureSoft India",
+  "short_name": "FutureSoft",
+  "description": "Innovative digital solutions, custom software development, ERP systems, web & mobile apps, and AI marketing. ISO 27001 & CMMI Level 5 certified.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
