@@ -1,20 +1,14 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import Footer from './components/Footer';
-import Header from './components/Header';
-import Hero from './sections/Hero';
-import ClientMarquee from './sections/ClientMarquee';
-import AboutSection from './sections/AboutSection';
-import ServicesSection from './sections/ServicesSection';
-import WorksSection from './sections/WorksSection';
-import WhyChooseUs from './sections/WhyChooseUs';
-import TestimonialsSection from './sections/TestimonialsSection';
-import WhatsAppWidget from './components/WhatsAppWidget';
+import Home from './home/Home';
+import HomeHeader from './home/HomeHeader';
+import HomeFooter from './home/HomeFooter';
+import HomeChat from './home/HomeChat';
+import './site/pages.css';
 import SEO from './components/SEO';
 import { ThemeProvider } from './context/ThemeContext';
 
-// Lazy Load Pages & Widgets
-const Chatbot = lazy(() => import('./components/Chatbot'));
+// Lazy Load Pages
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const WorksPage = lazy(() => import('./pages/WorksPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
@@ -37,29 +31,16 @@ const PageLoader = () => (
   </div>
 );
 
-// Home Page with All Sections
-const Home = () => (
-  <main>
-    <Hero />
-    <ClientMarquee />
-    <AboutSection />
-    <ServicesSection />
-    <WhyChooseUs />
-    <WorksSection />
-    <TestimonialsSection />
-  </main>
-);
-
 const App = () => {
   return (
     <ThemeProvider>
       <BrowserRouter>
         {/* Global Layout Wrapper */}
-        <div className="bg-deep-950 min-h-screen w-full overflow-x-clip font-sans selection:bg-primary-600 selection:text-white flex flex-col transition-colors duration-300">
+        <div className="bg-white min-h-screen w-full overflow-x-clip font-sans selection:bg-primary-600 selection:text-white flex flex-col transition-colors duration-300">
           <SEO />
           <ScrollToTop />
 
-          <Header />
+          <HomeHeader />
 
           <div className="flex-grow">
             <Suspense fallback={<PageLoader />}>
@@ -76,11 +57,8 @@ const App = () => {
             </Suspense>
           </div>
 
-          <Footer />
-          <Suspense fallback={null}>
-            <Chatbot />
-          </Suspense>
-          <WhatsAppWidget />
+          <HomeFooter />
+          <HomeChat />
         </div>
       </BrowserRouter>
     </ThemeProvider>

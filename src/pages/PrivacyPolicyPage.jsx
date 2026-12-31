@@ -1,10 +1,8 @@
 import React from 'react';
-import { ShieldCheck, Database, Settings, Share2, Lock, UserCheck } from 'lucide-react';
 import LegalPageLayout from '../components/LegalPageLayout';
 
 const privacySections = [
     {
-        icon: Database,
         title: 'Information We Collect',
         paragraphs: [
             'FutureSoft India collects only the details you voluntarily provide when reaching out to us through our website or direct communication channels.',
@@ -15,7 +13,6 @@ const privacySections = [
         ],
     },
     {
-        icon: Settings,
         title: 'How We Use Information',
         paragraphs: [
             'We use the information you submit solely for legitimate business communication and service delivery.',
@@ -27,7 +24,6 @@ const privacySections = [
         ],
     },
     {
-        icon: Share2,
         title: 'Third-Party Services & Storage',
         paragraphs: [
             'Our website uses trusted third-party tools and minimal browser storage to deliver core functionality:',
@@ -39,7 +35,6 @@ const privacySections = [
         ],
     },
     {
-        icon: Lock,
         title: 'Data Security & Retention',
         paragraphs: [
             'Guided by our ISO 27001 information security practices, we apply appropriate administrative and technical safeguards to protect inquiry records against unauthorized access or disclosure.',
@@ -47,7 +42,6 @@ const privacySections = [
         ],
     },
     {
-        icon: UserCheck,
         title: 'Your Rights & Contact',
         paragraphs: [
             'You may request access to, correction of, or deletion of any inquiry details you have shared with FutureSoft India at any time.',
@@ -59,7 +53,6 @@ const privacySections = [
 const PrivacyPolicyPage = () => {
     return (
         <LegalPageLayout
-            badgeIcon={ShieldCheck}
             badgeLabel="Privacy & Security"
             titleStart="Privacy"
             titleHighlight="Policy"

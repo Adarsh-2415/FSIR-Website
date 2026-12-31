@@ -1,33 +1,9 @@
-import React, { useState } from 'react';
-import { motion, LayoutGroup, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Zap } from 'lucide-react';
-import { Link } from 'react-router-dom';
-
-const MotionDiv = motion.div;
-const MotionH1 = motion.h1;
-const MotionP = motion.p;
-import dashboardImg from '../assets/works/dashboard.webp';
-import healthcareImg from '../assets/works/healthcare.webp';
-import tenderImg from '../assets/works/tender.webp';
-import rapImg from '../assets/works/rap.webp';
-import ghImg from '../assets/works/guesthouse.webp';
-import transportImg from '../assets/works/transport.webp';
-import financeNewImg from '../assets/works/finance.webp';
-import retailPosImg from '../assets/works/retail_pos.webp';
-
-// Import images or use placeholders mapped to categories
-const getProjectImage = (category) => {
-    switch (category) {
-        case 'Web Applications': return rapImg;
-        case 'ERP & Enterprise Software': return tenderImg;
-        case 'Education & Institute Systems': return ghImg;
-        case 'Institutional Operations': return transportImg;
-        case 'Finance & Billing Systems': return financeNewImg;
-        case 'Healthcare & Hospitality': return healthcareImg;
-        case 'POS & Retail Solutions': return retailPosImg;
-        default: return dashboardImg;
-    }
-};
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import Page from '../site/Page';
+import Cta from '../site/Cta';
+import MiniArt from '../site/MiniArt';
+import Words from '../home/Words';
 
 const allProjects = [
     {
@@ -181,7 +157,6 @@ const allProjects = [
         title: "Transport Management System",
         client: "IIT Roorkee",
         category: "Web Applications",
-        image: transportImg,
         link: "https://transport.iitr.ac.in/",
         description: "Online vehicle booking, driver allotment, trip coordination, billing, and payment tracking portal."
     }
@@ -197,170 +172,66 @@ const categories = [
     "POS & Retail Solutions"
 ];
 
-const ProjectCard = ({ title, category, description, client, image }) => (
-    <MotionDiv
-        layout
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        transition={{ duration: 0.3 }}
-        className="group relative bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
-    >
-        <div className="h-44 sm:h-48 overflow-hidden relative">
-            <img
-                src={image || getProjectImage(category)}
-                alt={title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
+const tones = ['pale', 'ink', 'peach', 'blue', 'mist', 'orange'];
+const tone = (title) => {
+    const i = allProjects.findIndex((p) => p.title === title);
+    return tones[(i * 2 + Math.floor(i / 3)) % 6];
+};
+// project sites that were open to visitors when last checked (31 Dec 2026)
+const open = ['mm.iitr.ac.in/stationeryweb', 'bms.iitr.ac.in', 'primehospital.in', 'rap.iitr.ac.in', 'fms.iitr.ac.in', 'ghbooking.iitr.ac.in', 'srp.iitr.ac.in', 'kldavpgcr.ac.in', 'dms.iitr.ac.in', 'transport.iitr.ac.in'];
+const isOpen = (link) => open.includes(link.replace(/^https?:\/\/|\/$/g, ''));
+const reels = [0, 1].map((n) => allProjects.filter((_, i) => i % 2 === n).slice(0, 6));
 
-            {/* Category Tag Overlay */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
-                <span className="bg-white/95 backdrop-blur text-blue-700 text-xs font-bold px-3 py-1 rounded-full shadow-sm border border-white/20">
-                    {category}
-                </span>
-            </div>
-        </div>
-
-        <div className="p-5 sm:p-6 flex flex-col flex-grow">
-            <div className="mb-3">
-                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{client}</span>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 leading-tight group-hover:text-primary-600 transition-colors mt-1">
-                    {title}
-                </h3>
-            </div>
-
-            <p className="text-gray-600 text-sm leading-relaxed mb-4 sm:mb-6 flex-grow">
-                {description}
-            </p>
-        </div>
-    </MotionDiv>
-);
-
-const FilterBar = ({ activeCategory, setActiveCategory }) => (
-    <div className="flex justify-center mb-8 sm:mb-12">
-        <MotionDiv
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap justify-center gap-1.5 sm:gap-2 bg-gray-900 p-1.5 sm:p-2 rounded-2xl sm:rounded-[2rem] shadow-[0_20px_40px_-5px_rgba(0,0,0,0.2),0_8px_10px_-6px_rgba(0,0,0,0.1)] border border-gray-800 max-w-full"
-        >
-            {categories.map((cat) => (
-                <button
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`relative px-3.5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 z-10 ${activeCategory === cat
-                        ? 'text-white font-semibold'
-                        : 'text-gray-400 hover:text-white hover:bg-gray-800 hover:-translate-y-px'
-                        }`}
-                >
-                    {activeCategory === cat && (
-                        <MotionDiv
-                            layoutId="activeFilter"
-                            className="absolute inset-0 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full shadow-[0_8px_20px_rgba(37,99,235,0.35)]"
-                            animate={{ opacity: [1, 0.85, 1] }}
-                            transition={{
-                                opacity: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-                                layout: { type: "spring", stiffness: 300, damping: 30 }
-                            }}
-                            style={{ zIndex: -1 }}
-                        />
-                    )}
-                    <span className="relative z-10">{cat}</span>
-                </button>
-            ))}
-        </MotionDiv>
-    </div>
-);
+const Project = ({ title, client, category, description, link }) => {
+    const art = useRef(null);
+    useEffect(() => {
+        const io = new IntersectionObserver(([e]) => e.target.classList.toggle('on', e.isIntersecting));
+        io.observe(art.current);
+        return () => io.disconnect();
+    }, []);
+    return (
+        <article>
+            <div ref={art} className={`p-tile ${tone(title)}`}><MiniArt name={title} /></div>
+            <p className="p-meta"><b>{client}</b> <span>{category}</span></p>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            {isOpen(link) && <a className="p-link" href={link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title}`}>Visit <ArrowUpRight size={20} /></a>}
+        </article>
+    );
+};
 
 const WorksPage = () => {
-    const [activeCategory, setActiveCategory] = useState("All Projects");
-
-    const filteredProjects = activeCategory === "All Projects"
-        ? allProjects
-        : allProjects.filter(project => project.category === activeCategory);
+    const [active, setActive] = useState('All Projects');
+    const [all, setAll] = useState(false);
+    const shown = active === 'All Projects' ? allProjects : allProjects.filter((p) => p.category === active);
 
     return (
-        <main className="bg-gradient-to-b from-white via-white to-slate-50 min-h-screen pt-24 sm:pt-32 pb-20 sm:pb-32 overflow-x-clip">
-            {/* Header */}
-            <section className="container mx-auto px-4 sm:px-6 mb-8 sm:mb-12 text-center">
-                <div className="inline-flex items-center justify-center p-1.5 mb-5 sm:mb-6 rounded-full bg-white border border-gray-200 shadow-sm">
-                    <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100 flex items-center gap-1.5">
-                        <Zap size={12} className="fill-blue-700" /> PORTFOLIO
-                    </span>
-                    <span className="pl-3 pr-4 text-xs sm:text-sm font-medium text-gray-900">
-                        Recent Deployments
-                    </span>
-                </div>
-
-                <MotionH1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 tracking-tight"
-                >
-                    Exceptional <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Works</span>
-                </MotionH1>
-                <MotionP
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="text-gray-900 max-w-2xl mx-auto font-medium text-base sm:text-lg leading-relaxed"
-                >
-                    A showcase of our most impactful digital solutions delivering real results.
-                </MotionP>
-            </section>
-
-            {/* Filter */}
-            <section className="container mx-auto px-4 sm:px-6">
-                <FilterBar activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
-            </section>
-
-            {/* Projects Grid */}
-            <section className="container mx-auto px-4 sm:px-6 mb-16 sm:mb-24">
-                <LayoutGroup>
-                    <MotionDiv
-                        layout
-                        className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 max-w-7xl mx-auto"
-                    >
-                        <AnimatePresence mode='popLayout'>
-                            {filteredProjects.map((project) => (
-                                <ProjectCard key={project.title} {...project} />
-                            ))}
-                        </AnimatePresence>
-                    </MotionDiv>
-                </LayoutGroup>
-
-                {filteredProjects.length === 0 && (
-                    <div className="text-center py-20 text-gray-400">
-                        <p>No projects found in this category.</p>
+        <Page className="p-works">
+            <section className="p-wk-hero">
+                <div className="h-wrap">
+                    <div data-r>
+                        <h1><Words>Exceptional Works</Words></h1>
+                        <p className="h-badge"><b>PORTFOLIO</b> Recent Deployments</p>
+                        <p>A showcase of our most impactful digital solutions delivering real results.</p>
                     </div>
-                )}
-            </section>
-
-            {/* Footer CTA */}
-            <section className="container mx-auto px-4 sm:px-6">
-                <div className="bg-gray-900 rounded-2xl sm:rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-
-                    <div className="relative z-10">
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6">Start Your Next Project</h2>
-                        <p className="text-gray-400 mb-6 sm:mb-8 max-w-lg mx-auto text-sm sm:text-base">
-                            Transform your idea into a working reality with our expert team.
-                        </p>
-                        <Link
-                            to="/contact"
-                            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white text-gray-900 font-bold hover:bg-gray-100 transition-colors"
-                        >
-                            Get in Touch <ExternalLink size={16} />
-                        </Link>
+                    <div className="p-reels" aria-hidden="true" data-play>
+                        {reels.map((reel, n) => (
+                            <div key={n}>{[...reel, ...reel].map((p, i) => <div key={i} className={`p-tile ${tone(p.title)}`}><MiniArt name={p.title} /></div>)}</div>
+                        ))}
                     </div>
                 </div>
             </section>
-        </main>
+
+            <section className="h-wrap">
+                <div className="p-filter" role="group" aria-label="Filter projects">
+                    {categories.map((c) => <button key={c} type="button" aria-pressed={c === active} onClick={() => { setActive(c); setAll(false); }}>{c}</button>)}
+                </div>
+                <div className={all ? 'p-grid' : 'p-grid less'} key={active}>{shown.map((p) => <Project key={p.title} {...p} />)}</div>
+                {!all && shown.length > 8 && <button type="button" className="h-btn p-more" onClick={() => setAll(true)}>Show more</button>}
+            </section>
+
+            <Cta title="Start Your Next Project" text="Transform your idea into a working reality with our expert team." label="Get in Touch" />
+        </Page>
     );
 };
 

@@ -1,0 +1,21 @@
+// 9 x 9 pixel drawings, one per service. b blue, s sky, o orange, w white, . empty
+export const glyphs = {
+    'Website Development': '..bbbbb../.bsbsbsb./bssbsbssb/bbbbbbbbb/bssbsbssb/bbbbbbbbb/bssbsbssb/.bsbsbsb./..bbbbb..',
+    'GST Billing Software': '.wwwwwww./.wwwwwww./.wbbbbbw./.wwwwwww./.wbbbwow./.wwwwwww./.wbbbwow./.wwwwwww./.w.w.w.w.',
+    'Transportation Management': '........./........./bbbbbb.../bbbbbbss./bbbbbbsws/bbbbbbsss/bbbbbbsss/.oo...oo./.oo...oo.',
+    'Web Applications': 'wwwwwwwww/wowbwswww/wwwwwwwww/wsswbbbbw/wsswbbbbw/wsswbbbbw/wwwwwwwww/wooooooow/wwwwwwwww',
+    'ERP Solution': 'bbb...sss/bbb...sss/bbb...sss/...w.w.../....w..../...w.w.../ooo...bbb/ooo...bbb/ooo...bbb',
+    'Business Website': 'wwwwwwwww/wbbbbbbbw/wboobbbbw/wbbbbbbbw/wbssssbbw/wwwwwwwww/....w..../....w..../..wwwww..',
+    'Customize Software': '..s.s.s../.bbbbbbb./sbbbbbbbs/.bbooobb./sbbooobbs/.bbooobb./sbbbbbbbs/.bbbbbbb./..s.s.s..',
+    'Bulk SMS & Email': '.wwwwwww./wwwwwwwww/wwwwwwwww/wwowowoww/wwwwwwwww/wwwwwwwww/.wwwwwww./..ww...../..w......',
+    'Digital Marketing': '........./.......oo/.......oo/....ss.oo/....ss.oo/.bb.ss.oo/.bb.ss.oo/.bb.ss.oo/wwwwwwwww',
+    'AI Marketing': '....o..../....o..../...ooo.../..oowoo../ooowwwooo/..oowoo../...ooo.../....o..../....o....',
+    'ISO Certification': '..ooooo../.ooooooo./.oowwwoo./.oowwwoo./.oowwwoo./.ooooooo./..ooooo../..bb.bb../.bb...bb.',
+    'NABL / NABH': 'bbbbbbbbb/bbbbbbbwb/bbbbbbwwb/bwbbbwwbb/bwwbwwbbb/.bwwwbbb./..bwbbb../...bbb.../....b....',
+    'Pathology & Clinical': '..wwwww../...w.w.../...w.w.../..w...w../..wsssw../.wsssssw./.wsosssw./.wsssosw./.wwwwwww.',
+    'School & College ERP': '....b..../..bbbbb../bbbbbbbbb/..bbbbb.o/..sbbbs.o/..sssss.o/..sssss.o/...sss..o/........o',
+    'Hotel & Restaurant': '....o..../...www.../..wwwww../.wwwwwww./.wwwwwww./wwwwwwwww/........./ooooooooo/.........',
+    'Gate Pass System': '...ooo.../...o.o.../wwwwwwwww/wwwbbbwww/wwwbbbwww/wwbbbbbww/wwwwwwwww/wsssssssw/wwwwwwwww',
+    'Event & Conference': '.o.....o./bbbbbbbbb/bbbbbbbbb/wwwwwwwww/wswswowsw/wwwwwwwww/wswowswsw/wwwwwwwww/.........',
+    'App Development': '..wwwww../..wbbbw../..wbbbw../..wbobw../..wbbbw../..wsssw../..wsssw../..wwwww../..wwoww..',
+};
