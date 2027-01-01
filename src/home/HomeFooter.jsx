@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { socialLinks } from '../data/socialLinks';
 import { useReveal } from './useReveal';
 import Words from './Words';
@@ -69,6 +69,7 @@ const HomeFooter = () => {
                         <p>&copy; {new Date().getFullYear()} FutureSoft India (FSIR). All rights reserved.</p>
                         <Link to="/privacy-policy">Privacy Policy</Link>
                         <Link to="/terms">Terms &amp; Conditions</Link>
+                        <button type="button" className="h-up" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><ArrowUp size={22} /></button>
                     </div>
                 </div>
             </div>

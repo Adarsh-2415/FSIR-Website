@@ -162,7 +162,25 @@ export const Why = () => (
 export const Testimonials = () => {
     const [at, setAt] = useState(0);
     const [full, setFull] = useState(false);
-    const t = testimonials[at];
+    const [turn, setTurn] = useState(0); // a click starts the wait again
+    const [held, setHeld] = useState(false);
+    const [seen, setSeen] = useState(false);
+    const stage = useRef(null);
+
+    useEffect(() => {
+        const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: '-20% 0px' });
+        io.observe(stage.current);
+        return () => io.disconnect();
+    }, []);
+
+    // the next voice comes up every 8 seconds, but never while someone is reading or it is off screen
+    useEffect(() => {
+        if (held || full || !seen) return undefined;
+        const id = setTimeout(() => setAt((at + 1) % testimonials.length), 8000);
+        return () => clearTimeout(id);
+    }, [at, turn, held, full, seen]);
+
+    const mouse = (on) => (e) => { if (e.pointerType === 'mouse') setHeld(on); };
     return (
         <section className="h-say">
             <div className="h-wrap">
@@ -170,22 +188,24 @@ export const Testimonials = () => {
                     <h2><span><Words>Real Clients</Words></span> <span><Words>Real Clean Results</Words></span></h2>
                     <div><p className="h-badge">TESTIMONIALS</p><p>See how our innovative solutions have transformed businesses across the globe. We take pride in our clients&apos; success stories.</p></div>
                 </div>
-                <div className="h-voices">
-                    {testimonials.map((v, i) => (
-                        <button key={v.id} type="button" aria-pressed={i === at} onClick={() => { setAt(i); setFull(false); }}><b>{v.client}</b><span>{v.service}</span></button>
-                    ))}
+                <div ref={stage} onPointerEnter={mouse(true)} onPointerLeave={mouse(false)} onFocus={(e) => { if (e.target.matches(':focus-visible')) setHeld(true); }} onBlur={(e) => setHeld(e.currentTarget.matches(':hover'))}>
+                    <div className="h-voices">
+                        {testimonials.map((v, i) => (
+                            <button key={v.id} type="button" aria-pressed={i === at} onClick={() => { setAt(i); setFull(false); setTurn(turn + 1); }}><b>{v.client}</b><span>{v.service}</span></button>
+                        ))}
+                    </div>
+                    <div className="h-quotes">{testimonials.map((t, i) => <figure key={t.id} className={i === at ? 'on' : undefined} aria-hidden={i !== at}>
+                        <div>
+                            <div className="h-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={20} fill="currentColor" />)}</div>
+                            <p className="h-pull" aria-hidden="true">{t.pull}</p>
+                            {t.client.includes('IIT Roorkee') && <img src={iitr} width="345" height="146" alt="" />}
+                        </div>
+                        <div>
+                            <blockquote className={full && i === at ? 'full' : undefined}>&quot;{t.content}&quot;</blockquote>
+                            <button type="button" className="h-more" aria-expanded={full} onClick={() => setFull(!full)}>{full ? 'Read less' : 'Read more'}</button>
+                        </div>
+                    </figure>)}</div>
                 </div>
-                <figure key={t.id} aria-live="polite">
-                    <div>
-                        <div className="h-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={20} fill="currentColor" />)}</div>
-                        <p className="h-pull" aria-hidden="true">{t.pull}</p>
-                        {t.client.includes('IIT Roorkee') && <img src={iitr} width="345" height="146" alt="" />}
-                    </div>
-                    <div>
-                        <blockquote className={full ? 'full' : undefined}>&quot;{t.content}&quot;</blockquote>
-                        <button type="button" className="h-more" aria-expanded={full} onClick={() => setFull(!full)}>{full ? 'Read less' : 'Read more'}</button>
-                    </div>
-                </figure>
             </div>
         </section>
     );
